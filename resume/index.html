@@ -1,474 +1,433 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>เรซูเม่ - บุญญดล หม้อฤชัย</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>บุญญดล หม้อฤชัย (Boonyadol M.) — Full-Stack &amp; Industrial AI Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio บุญญดล หม้อฤชัย — นักพัฒนาซอฟต์แวร์ Full-Stack Web (PHP/MySQL/JS) และระบบ Industrial Computer Vision, Edge AI (C++17/Qt6/OpenCV) ประสบการณ์กว่า 20 ปี"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="บุญญดล หม้อฤชัย (Boonyadol M.)" />
+    <link rel="canonical" href="https://boonyadol-ksl.github.io/resume/" />
 
-    <!-- Google Fonts -->
+    <!-- Open Graph / Social Preview (LINE, Facebook, LinkedIn) -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="th_TH" />
+    <meta property="og:url" content="https://boonyadol-ksl.github.io/resume/" />
+    <meta property="og:title" content="บุญญดล หม้อฤชัย — Full-Stack &amp; Industrial AI Engineer" />
+    <meta
+      property="og:description"
+      content="รวมผลงานพัฒนาซอฟต์แวร์ Full-Stack Web, Industrial Computer Vision, Edge AI (C++17 / Qt6 / OpenCV) และ IoT"
+    />
+    <meta property="og:image" content="https://boonyadol-ksl.github.io/resume/boonyadol_morruchai.jpg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="บุญญดล หม้อฤชัย — Full-Stack &amp; Industrial AI Engineer" />
+    <meta
+      name="twitter:description"
+      content="รวมผลงานพัฒนาซอฟต์แวร์ Full-Stack Web, Industrial Computer Vision, Edge AI และ IoT"
+    />
+    <meta name="twitter:image" content="https://boonyadol-ksl.github.io/resume/boonyadol_morruchai.jpg" />
+
+    <!-- Structured Data (JSON-LD) for Google Search -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "บุญญดล หม้อฤชัย",
+        "alternateName": "Boonyadol Morruchai",
+        "url": "https://boonyadol-ksl.github.io/resume/",
+        "image": "https://boonyadol-ksl.github.io/resume/boonyadol_morruchai.jpg",
+        "jobTitle": "Full-Stack & Industrial AI Engineer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "TH"
+        },
+        "knowsAbout": [
+          "Full-Stack Web Development",
+          "PHP",
+          "MySQL",
+          "C++17",
+          "Qt6",
+          "OpenCV",
+          "Computer Vision",
+          "Edge AI",
+          "Industrial IoT"
+        ],
+        "sameAs": [
+          "https://github.com/boonyadol-ksl",
+          "https://stockpilotthai.com",
+          "https://iphpdev.blogspot.com/"
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-
-    <!-- FontAwesome CDN -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
       body {
-        font-family: "Sarabun", sans-serif;
-        background-color: #f8fafc;
-        color: #1f2937;
-        -webkit-user-select: none; /* ป้องกันการเลือกข้อความบน Safari */
-        user-select: none; /* ป้องกันการเลือกข้อความ */
+        font-family: "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #ffffff;
+        color: #18181b;
+        -webkit-font-smoothing: antialiased;
       }
-      .selectable {
-        user-select: text; /* อนุญาตให้เลือกข้อความได้เมื่อจำเป็น */
-      }
-      .protected-data {
-        cursor: pointer;
-        position: relative;
-      }
-      .protected-data::after {
-        content: "คลิกเพื่อแสดง";
-        position: absolute;
-        left: 0;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        background-color: rgba(255, 255, 255, 0.9);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #2563eb;
-        font-weight: 600;
-        opacity: 1;
-        transition: opacity 0.3s ease;
-      }
-      .protected-data.revealed::after {
-        opacity: 0;
-        pointer-events: none;
-      }
-      .fade-in {
-        opacity: 0;
-        transform: translateY(20px);
-        transition: opacity 0.8s ease, transform 0.8s ease;
-      }
-      .fade-in.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      /* Progress bar style */
-      .progress-bar {
-        background-color: #d1d5db; /* gray-300 */
-        border-radius: 9999px;
-        height: 6px;
-        width: 100%;
-        overflow: hidden;
-      }
-      .progress-fill {
-        height: 100%;
-        background-color: #2563eb; /* blue-600 */
-        border-radius: 9999px;
-        width: 0%;
-        transition: width 1.5s ease;
-      }
-      /* Left side background */
-      .left-bg {
-        background-color: #e0e7ff; /* สีฟ้าอ่อน */
-      }
-      h1 {
-        font-size: clamp(1.5rem, 6vw, 2.5rem);
-      }
-
-      p {
-        font-size: clamp(0.9rem, 3vw, 1.2rem);
+      .font-mono {
+        font-family: "JetBrains Mono", monospace;
       }
     </style>
   </head>
-  <body>
-    <div
-      class="max-w-6xl mx-auto my-10 shadow-lg rounded-xl overflow-hidden bg-white flex flex-col md:flex-row"
-    >
-      <!-- Left column -->
-      <div class="left-bg md:w-1/3 p-8 flex flex-col items-center space-y-8">
-        <img
-          src="boonyadol_morruchai.jpg"
-          alt="Profile"
-          class="rounded-full border-4 border-blue-600 w-36 h-36 object-cover"
-        />
 
-        <p class="text-gray-700 ">BOONYADOL MORRUCHAI</p>
-        <h1 class="text-blue-700 font-semibold uppercase">บุญญดล หม้อฤชัย</h1>
+  <body class="selection:bg-zinc-900 selection:text-white">
+    <main class="max-w-3xl mx-auto px-6 py-14 sm:py-20 space-y-16">
+      <!-- Intro -->
+      <header class="space-y-6">
+        <div class="flex items-center gap-4">
+          <img
+            src="boonyadol_morruchai.jpg"
+            alt="บุญญดล หม้อฤชัย"
+            width="64"
+            height="64"
+            class="w-16 h-16 rounded-full object-cover border border-zinc-200"
+          />
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950">
+              บุญญดล หม้อฤชัย
+            </h1>
+            <p class="text-sm sm:text-base text-zinc-500 mt-0.5">
+              Full-Stack &amp; Industrial AI Engineer · Thailand
+            </p>
+          </div>
+        </div>
 
-        <div class="w-full space-y-6">
-          <!-- Contact -->
-          <section class="fade-in" id="contact">
-            <h2
-              class="text-xl font-semibold text-blue-700 tracking-wide mb-4 border-b border-blue-300 pb-1"
-            >
-              Contact
-            </h2>
-            <ul class="space-y-2 text-gray-800 text-sm">
-              <li>
-                <i class="fas fa-envelope mr-2 text-blue-600"></i>
-                <span
-                  class="protected-data"
-                  data-value="boonyadol$kslgroup#"
-                  data-type="email"
-                  onclick="revealData(this)"
-                  >อีเมล (คลิกเพื่อแสดง)</span
-                >
-              </li>
-              <li>
-                <i class="fas fa-phone mr-2 text-blue-600"></i>
-                <span
-                  class="protected-data"
-                  data-value="08-2.8+98*31/41"
-                  data-type="phone"
-                  onclick="revealData(this)"
-                  >เบอร์โทร (คลิกเพื่อแสดง)</span
-                >
-              </li>
-              <li>
-                <i class="fas fa-map-marker-alt mr-2 text-blue-600"></i>น้ำพอง
-                ขอนแก่น ไทย
-              </li>
-              <li>
-                <i class="fab fa-github mr-2 text-blue-600"></i>
-                <a
-                  href="https://github.com/boonyadol-ksl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="hover:underline selectable text-blue-700 font-medium"
-                  >github.com/boonyadol-ksl</a
-                >
-              </li>
-              <li>
-                <i class="fas fa-chart-line mr-2 text-blue-600"></i>
+        <p class="text-[15px] sm:text-base text-zinc-700 leading-relaxed">
+          ผมเป็นนักพัฒนาซอฟต์แวร์และคนทำระบบที่อยู่ในสายไอทีมากว่า 20 ปี
+          งานหลักๆ ที่ทำอยู่แบ่งเป็นสองฝั่งคือ
+          <strong>เว็บแอปพลิเคชัน (PHP / MySQL / JavaScript)</strong>
+          และ<strong>ระบบประมวลผลภาพหน้างานโรงงาน (C++17 / Qt6 / OpenCV / AI)</strong>
+          ที่ต้องเชื่อมต่อกับกล้อง เซนเซอร์ หรือ PLC แล้วเปิดรันจริงต่อเนื่อง 24 ชั่วโมง
+          หน้านี้ทำขึ้นเพื่อเก็บและเล่าผลงานที่ทำมาแบบสั้นๆ เข้าใจง่ายครับ
+        </p>
+
+        <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-zinc-800 pt-1">
+          <a
+            href="https://stockpilotthai.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition"
+          >
+            stockpilotthai.com ↗
+          </a>
+          <a
+            href="https://github.com/boonyadol-ksl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition"
+          >
+            GitHub ↗
+          </a>
+          <a
+            href="https://iphpdev.blogspot.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition"
+          >
+            iPHPDev Blog ↗
+          </a>
+        </nav>
+      </header>
+
+      <!-- Public Projects -->
+      <section class="space-y-6">
+        <h2 class="text-xs font-mono uppercase tracking-wider text-zinc-400 border-b border-zinc-200 pb-2">
+          Public Work
+        </h2>
+
+        <div class="space-y-8">
+          <article class="space-y-2">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-semibold text-zinc-950">
                 <a
                   href="https://stockpilotthai.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="hover:underline selectable text-blue-700 font-semibold"
-                  >stockpilotthai.com</a
+                  class="hover:underline underline-offset-4"
                 >
-              </li>
-              <li>
-                <i class="fas fa-blog mr-2 text-blue-600"></i>
+                  StockPilot Thai — เว็บวิเคราะห์หุ้นไทย &amp; เรดาร์ทองคำ 96.5% ↗
+                </a>
+              </h3>
+              <span class="font-mono text-xs text-emerald-700">Live · 2026</span>
+            </div>
+            <p class="text-sm sm:text-[15px] text-zinc-600 leading-relaxed">
+              เว็บแอปที่ออกแบบและเขียนเองทั้งหมด ปรับจูนให้ทำงานเร็วบน Shared Hosting
+              ดึงข้อมูลราคาหุ้นไทย (SET/mai), ปันผลย้อนหลัง และราคาทองคำจากสมาคมค้าทองคำ
+              พร้อมระบบแจ้งเตือนผ่าน Telegram Bot, ลิงก์เข้าใช้งานอัตโนมัติแบบ Signed Token (HMAC)
+              และรองรับ PWA + SEO
+            </p>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500 pt-0.5">
+              <a href="https://stockpilotthai.com/compare" target="_blank" rel="noopener noreferrer" class="text-zinc-800 underline decoration-zinc-300 underline-offset-2 hover:decoration-zinc-800">เทียบหุ้น 4 ตัว</a>
+              <span>·</span>
+              <a href="https://stockpilotthai.com/dca" target="_blank" rel="noopener noreferrer" class="text-zinc-800 underline decoration-zinc-300 underline-offset-2 hover:decoration-zinc-800">คำนวณถัว/DCA</a>
+              <span>·</span>
+              <a href="https://stockpilotthai.com/gold" target="_blank" rel="noopener noreferrer" class="text-zinc-800 underline decoration-zinc-300 underline-offset-2 hover:decoration-zinc-800">เรดาร์ทองคำ</a>
+            </div>
+            <p class="font-mono text-xs text-zinc-400 pt-1">
+              PHP 8 · MySQL · Tailwind CSS · Chart.js · Telegram Bot API · PWA
+            </p>
+          </article>
+
+          <article class="space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-semibold text-zinc-950">
                 <a
                   href="https://iphpdev.blogspot.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="hover:underline selectable text-blue-700 font-medium"
-                  >iphpdev.blogspot.com</a
+                  class="hover:underline underline-offset-4"
                 >
-              </li>
-            </ul>
-          </section>
-
-          <!-- Skills -->
-          <section id="skills" class="fade-in">
-            <h2
-              class="text-xl font-semibold text-blue-700 tracking-wide mb-4 border-b border-blue-300 pb-1"
-            >
-              Skills
-            </h2>
-            <ul class="space-y-4 text-gray-800 text-sm">
-              <li>
-                <div class="mb-1 font-medium">Web Development (Full Stack: PHP / MySQL / JS)</div>
-                <div class="progress-bar">
-                  <div class="progress-fill" style="width: 85%"></div>
-                </div>
-              </li>
-              <li>
-                <div class="mb-1 font-medium">API Integration, Bot & Automation</div>
-                <div class="progress-bar">
-                  <div class="progress-fill" style="width: 80%"></div>
-                </div>
-              </li>
-              <li>
-                <div class="mb-1 font-medium">Python Image Processing</div>
-                <div class="progress-bar">
-                  <div class="progress-fill" style="width: 65%"></div>
-                </div>
-              </li>
-              <li>
-                <div class="mb-1 font-medium">IT Support & Network Administration</div>
-                <div class="progress-bar">
-                  <div class="progress-fill" style="width: 75%"></div>
-                </div>
-              </li>
-              <li>
-                <div class="mb-1 font-medium">Hardware Troubleshooting</div>
-                <div class="progress-bar">
-                  <div class="progress-fill" style="width: 70%"></div>
-                </div>
-              </li>
-            </ul>
-
-            <div class="mt-5 pt-4 border-t border-blue-200 flex flex-wrap gap-1.5 text-[11px] font-semibold">
-              <span class="px-2.5 py-1 rounded-full bg-white text-blue-700 border border-blue-200">PHP 8</span>
-              <span class="px-2.5 py-1 rounded-full bg-white text-blue-700 border border-blue-200">MySQL</span>
-              <span class="px-2.5 py-1 rounded-full bg-white text-blue-700 border border-blue-200">Tailwind CSS</span>
-              <span class="px-2.5 py-1 rounded-full bg-white text-blue-700 border border-blue-200">JavaScript</span>
-              <span class="px-2.5 py-1 rounded-full bg-white text-blue-700 border border-blue-200">Telegram Bot</span>
-              <span class="px-2.5 py-1 rounded-full bg-white text-blue-700 border border-blue-200">SEO / GA4</span>
-              <span class="px-2.5 py-1 rounded-full bg-white text-blue-700 border border-blue-200">PWA</span>
-            </div>
-          </section>
-        </div>
-      </div>
-
-      <!-- Right column -->
-      <div class="md:w-2/3 p-8 space-y-10">
-        <!-- Featured Projects & Portfolio -->
-        <section class="fade-in">
-          <h2
-            class="text-2xl font-semibold text-blue-700 tracking-wide border-b border-gray-300 pb-2 mb-6 flex items-center gap-2"
-          >
-            <i class="fas fa-rocket text-blue-600 text-xl"></i>
-            Featured Projects &amp; Portfolio
-          </h2>
-
-          <div class="space-y-5">
-            <!-- Project 1: StockPilot Thai -->
-            <div
-              class="rounded-xl border border-blue-200 bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 text-white p-5 sm:p-6 shadow-md"
-            >
-              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
-                <div>
-                  <div class="flex flex-wrap items-center gap-2 mb-1">
-                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
-                      ● LIVE PRODUCTION
-                    </span>
-                    <span class="text-xs text-slate-400">2026 - ปัจจุบัน</span>
-                  </div>
-                  <h3 class="text-lg sm:text-xl font-bold text-white">
-                    StockPilot Thai — แพลตฟอร์มวิเคราะห์หุ้นไทย &amp; เรดาร์ทองคำ 96.5%
-                  </h3>
-                </div>
-                <a
-                  href="https://stockpilotthai.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-colors whitespace-nowrap self-start selectable"
-                >
-                  <i class="fas fa-external-link-alt"></i> เปิดดูเว็บจริง
+                  iPHPDev — บล็อกบันทึกความรู้ PHP &amp; Web Development ↗
                 </a>
-              </div>
-
-              <ul class="list-disc list-inside text-slate-300 text-xs sm:text-sm space-y-1.5 leading-relaxed mb-4">
-                <li>
-                  ออกแบบและพัฒนาเว็บแอปพลิเคชัน Full-Stack (<strong>PHP 8, MySQL, Tailwind CSS, Chart.js, PWA</strong>) ปรับจูนให้ทำงานลื่นบน Shared Hosting
-                </li>
-                <li>
-                  เชื่อมต่อราคาตลาดหุ้นไทย (SET/mai) พร้อมปันผลจริงย้อนหลัง 1 ปี และราคาทองคำแท่ง 96.5% ตรงจาก<strong>สมาคมค้าทองคำ</strong> แบบ Batch Cron &amp; On-Demand Auto-Ingest
-                </li>
-                <li>
-                  พัฒนาระบบแจ้งเตือนพอร์ตลงทุน 4 ระดับและราคาทองคำ 24 ชม. ผ่าน <strong>Telegram Bot API</strong> พร้อมระบบ One-Time Signed Auto-Login (HMAC-SHA256)
-                </li>
-                <li>
-                  สร้างระบบคัดกรองหุ้นหลายกลุ่มแบบ 0ms, เปรียบเทียบหุ้นพร้อมกัน 4 ตัว (Head-to-Head + กราฟเรดาร์), เครื่องคำนวณถัวหุ้น/DCA/Position Sizing และวางระบบ <strong>Technical SEO, GA4 &amp; AdSense</strong>
-                </li>
-              </ul>
-
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-700/80 text-[11px]">
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">PHP 8</span>
-                  <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">MySQL</span>
-                  <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">Chart.js</span>
-                  <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">Telegram Bot</span>
-                  <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">SEO &amp; PWA</span>
-                </div>
-                <div class="flex flex-wrap gap-2 text-blue-300 font-semibold">
-                  <a href="https://stockpilotthai.com/compare" target="_blank" rel="noopener noreferrer" class="hover:underline">เทียบ 4 หุ้น</a>
-                  <span class="text-slate-600">•</span>
-                  <a href="https://stockpilotthai.com/dca" target="_blank" rel="noopener noreferrer" class="hover:underline">คำนวณถัว/DCA</a>
-                  <span class="text-slate-600">•</span>
-                  <a href="https://stockpilotthai.com/gold" target="_blank" rel="noopener noreferrer" class="hover:underline">เรดาร์ทองคำ</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Project 2: iPHPDev Tech Blog -->
-            <div class="rounded-xl border border-gray-200 bg-slate-50 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h3 class="font-semibold text-gray-900 text-base">
-                  iPHPDev — บล็อกแบ่งปันความรู้ PHP &amp; Web Development
-                </h3>
-                <p class="text-gray-600 text-xs sm:text-sm mt-1">
-                  รวบรวมบทความ เทคนิคการเขียนโปรแกรม PHP, ฐานข้อมูล และแนวทางการพัฒนาเว็บแอปพลิเคชันสำหรับนักพัฒนาไทย
-                </p>
-              </div>
-              <a
-                href="https://iphpdev.blogspot.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold transition-colors whitespace-nowrap self-start sm:self-center selectable"
-              >
-                <i class="fas fa-book-open"></i> เยี่ยมชมบล็อก
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section class="fade-in">
-          <h2
-            class="text-2xl font-semibold text-blue-700 tracking-wide border-b border-gray-300 pb-2 mb-6"
-          >
-            Work Experience
-          </h2>
-          <div class="space-y-8 border-l-4 border-blue-600 pl-6 relative">
-            <div
-              class="relative before:absolute before:left-[-16px] before:top-1 before:w-4 before:h-4 before:bg-blue-600 before:rounded-full before:border-2 before:border-white"
-            >
-              <h3 class="font-semibold text-gray-900">IT Support Specialist</h3>
-              <p class="italic text-gray-600 text-sm mb-2">
-                บริษัท น้ำตาลขอนแก่น จำกัด (มหาชน) | 2014 - ปัจจุบัน
-              </p>
-              <ul class="list-disc list-inside text-gray-700 text-sm space-y-1">
-                <li>Support ระบบไอทีในโรงงาน</li>
-                <li>แก้ไขปัญหา Hardware และ Network</li>
-              </ul>
-            </div>
-            <div
-              class="relative before:absolute before:left-[-16px] before:top-1 before:w-4 before:h-4 before:bg-blue-600 before:rounded-full before:border-2 before:border-white"
-            >
-              <h3 class="font-semibold text-gray-900">
-                เจ้าหน้าที่คอมพิวเตอร์
               </h3>
-              <p class="italic text-gray-600 text-sm mb-2">
-                มหาลัยมหาสารคาม (ส่วนกองแผนงาน) | 2009 - 2010
-              </p>
-              <ul class="list-disc list-inside text-gray-700 text-sm space-y-1">
-                <li>ดูแลระบบคอมพิวเตอร์ภายในกองแผนงาน</li>
-                <li>จัดทำรายงานและสนับสนุนงาน IT</li>
-              </ul>
+              <span class="font-mono text-xs text-zinc-400">Blog</span>
             </div>
-            <div
-              class="relative before:absolute before:left-[-16px] before:top-1 before:w-4 before:h-4 before:bg-blue-600 before:rounded-full before:border-2 before:border-white"
-            >
-              <h3 class="font-semibold text-gray-900">Programmer</h3>
-              <p class="italic text-gray-600 text-sm mb-2">
-                IT ThaiSofmate | 2008
-              </p>
-            </div>
-            <div
-              class="relative before:absolute before:left-[-16px] before:top-1 before:w-4 before:h-4 before:bg-blue-600 before:rounded-full before:border-2 before:border-white"
-            >
-              <h3 class="font-semibold text-gray-900">Analyst Programmer</h3>
-              <p class="italic text-gray-600 text-sm mb-2">
-                บริษัท อัลฟาเมตริคส์ จำกัด | 2006 - 2007
-              </p>
-            </div>
-          </div>
-        </section>
-<section class="fade-in">
-          <h2
-            class="text-2xl font-semibold text-blue-700 tracking-wide border-b border-gray-300 pb-2 mb-6"
-          >
-            Additional Experience
+            <p class="text-sm sm:text-[15px] text-zinc-600 leading-relaxed">
+              เขียนเก็บเทคนิคการเขียนโปรแกรม PHP, ฐานข้อมูล และแนวทางการทำเว็บแอปพลิเคชันสำหรับนักพัฒนาไทย
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Industrial & Enterprise Projects -->
+      <section class="space-y-6">
+        <div class="border-b border-zinc-200 pb-2 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+          <h2 class="text-xs font-mono uppercase tracking-wider text-zinc-400">
+            Industrial &amp; Enterprise Systems
           </h2>
-          <div class="border-l-4 border-blue-600 pl-6 relative">
-            <div
-              class="relative before:absolute before:left-[-16px] before:top-1 before:w-4 before:h-4 before:bg-blue-600 before:rounded-full before:border-2 before:border-white"
-            >
-              <h3 class="font-semibold text-gray-900">
-                Databases: SQL Server, MySQL, Oracle, DB2, Sybase <br>
-                Programming: VB.NET, C#.NET, Java 4.0 Cert., VBA
+          <p class="text-xs text-zinc-400">
+            เล่าเฉพาะภาพรวมและเทคนิคที่ใช้ เพื่อเคารพความลับขององค์กร
+          </p>
+        </div>
+
+        <div class="space-y-8">
+          <article class="space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-base font-semibold text-zinc-950">
+                ระบบ AI ตรวจจับและประเมินคุณภาพวัตถุดิบแบบเรียลไทม์
               </h3>
-              <p class="italic text-gray-600 text-sm">2002 - 2007</p>
+              <span class="font-mono text-xs text-zinc-400">Edge AI</span>
             </div>
-          </div>
-        </section>
-        <section class="fade-in">
-          <h2
-            class="text-2xl font-semibold text-blue-700 tracking-wide border-b border-gray-300 pb-2 mb-6"
-          >
-            Education
-          </h2>
-          <div class="border-l-4 border-blue-600 pl-6 relative">
-            <div
-              class="relative before:absolute before:left-[-16px] before:top-1 before:w-4 before:h-4 before:bg-blue-600 before:rounded-full before:border-2 before:border-white"
-            >
-              <h3 class="font-semibold text-gray-900">
-                ปริญญาตรี สาขาวิชาระบบสารสนเทศเพื่อการจัดการ
+            <p class="text-sm sm:text-[15px] text-zinc-600 leading-relaxed">
+              เดสก์ท็อปซอฟต์แวร์อ่านภาพจากกล้อง RTSP หลายตัวพร้อมกัน เร่งความเร็วด้วย GPU
+              ใช้ State Machine ร่วมกับ Optical Flow และโมเดลแยกกลางวัน/กลางคืนเพื่อตรวจจับรอบการทำงานและประเมินคุณภาพอัตโนมัติ
+              เก็บข้อมูลแบบ Offline-First ด้วย SQLite แล้วซิงก์ขึ้น MySQL ส่วนกลางเมื่อเครือข่ายพร้อม
+            </p>
+            <p class="font-mono text-xs text-zinc-400 pt-0.5">
+              C++17 · Qt6 · OpenCV · ONNX Runtime (DirectML/CUDA) · SQLite/MySQL · HTTP API
+            </p>
+          </article>
+
+          <article class="space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-base font-semibold text-zinc-950">
+                ระบบกล้องหลักฐานและเซนเซอร์ล็อกตำแหน่งจุดชั่งน้ำหนัก (ใช้งานจริง 24/7)
               </h3>
-              <p class="italic text-gray-600 text-sm">2002 - 2006</p>
+              <span class="font-mono text-xs text-zinc-400">Industrial IoT</span>
             </div>
+            <p class="text-sm sm:text-[15px] text-zinc-600 leading-relaxed">
+              เชื่อมต่อเซนเซอร์หัว/ท้ายรถผ่าน RS232 ร่วมกับกลไกควบคุมระดับ OS (มีระบบ Fail-Safe กันระบบค้าง)
+              เพื่อป้องกันการชั่งผิดตำแหน่ง พร้อมดึงภาพหลักฐานจากกล้อง RTSP หลายมุมโดยคัดเฟรมที่คมชัดที่สุดแบบ Zero-Latency
+              เชื่อมฐานข้อมูล SQL Server และมีหน้าจอ Self-Test ตรวจความพร้อมระบบในคลิกเดียว ติดตั้งใช้งานจริงในหลายโรงงาน
+            </p>
+            <p class="font-mono text-xs text-zinc-400 pt-0.5">
+              C++17 · Qt6 · OpenCV · RS232 · Win32 API · MSSQL/SQLite · Inno Setup
+            </p>
+          </article>
+
+          <article class="space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-base font-semibold text-zinc-950">
+                ระบบ Computer Vision ตรวจจับฟองในกระบวนการผลิตและสั่งงาน PLC
+              </h3>
+              <span class="font-mono text-xs text-zinc-400">Vision / PLC</span>
+            </div>
+            <p class="text-sm sm:text-[15px] text-zinc-600 leading-relaxed">
+              เฝ้าระวังกล้องสูงสุด 16 ช่องพร้อมกันแบบแยกเธรดอิสระและประมวลผลผ่าน GPU (OpenCL)
+              วิเคราะห์พื้นที่สนใจ (ROI) ร่วมกับการยืนยันผลต่อเนื่องหลายเฟรมเพื่อลดการแจ้งเตือนหลอก
+              ส่งค่าควบคุมไปยัง PLC ผ่าน REST API และมีหน้าจอติดป้ายข้อมูล (Labeling) ในตัวสำหรับเตรียมเทรนโมเดลต่อ
+            </p>
+            <p class="font-mono text-xs text-zinc-400 pt-0.5">
+              C++17 · Qt6 · OpenCV · OpenCL · 16-Ch RTSP · PLC/REST API · MySQL
+            </p>
+          </article>
+
+          <article class="space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-base font-semibold text-zinc-950">
+                ระบบกล้อง AI ตรวจวัดและทำนายค่าสีผลิตภัณฑ์ (Pure C++ ML Engine)
+              </h3>
+              <span class="font-mono text-xs text-zinc-400">Vision / ML</span>
+            </div>
+            <p class="text-sm sm:text-[15px] text-zinc-600 leading-relaxed">
+              สกัดคุณลักษณะสีและพื้นผิวกว่า 20 ค่า (CIE LAB, HSV, Texture) พร้อมคัดกรองคุณภาพเฟรมก่อนวัด
+              และเขียนเอนจิน Machine Learning ด้วย Pure C++ ฝังในตัวแอปโดยไม่ต้องพึ่ง Python
+              รองรับการเทรนและเทียบผล 5 โมเดล (Ridge, Random Forest, GBDT, MLP) เพื่อเลือกโมเดลที่แม่นที่สุดอัตโนมัติ
+            </p>
+            <p class="font-mono text-xs text-zinc-400 pt-0.5">
+              C++17 · Qt6 · OpenCV · Pure C++ ML (GBDT/RF/MLP) · SQLite/MySQL
+            </p>
+          </article>
+
+          <article class="space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-base font-semibold text-zinc-950">
+                ระบบกล้องหลักฐานหลายมุมและอ่านป้ายทะเบียนรถไทย (LPR)
+              </h3>
+              <span class="font-mono text-xs text-zinc-400">In Development</span>
+            </div>
+            <p class="text-sm sm:text-[15px] text-zinc-600 leading-relaxed">
+              ยกเครื่องต้นแบบเดิมจาก Python มาเป็นสถาปัตยกรรม C++17 / Qt6 เพื่อรันต่อเนื่อง 24/7
+              เชื่อมต่อกับระบบคิวรถบนเว็บผ่าน Local REST API ใช้ UI แบบไม่แย่งโฟกัสหน้าจอหลัก
+              บันทึกภาพลงเครื่องก่อนแล้วคัดลอกขึ้นเซิร์ฟเวอร์แบบ Async พร้อมส่วน AI ตรวจจับรถ (YOLOv8) และอ่านป้ายทะเบียนไทย
+            </p>
+            <p class="font-mono text-xs text-zinc-400 pt-0.5">
+              C++17 · Qt6 · OpenCV · ONNX/YOLOv8 · Thai LPR · REST API · PHP Integration
+            </p>
+          </article>
+
+          <article class="space-y-1.5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-base font-semibold text-zinc-950">
+                ชุดเว็บแอปพลิเคชันภายในองค์กร (เอกสารการเงิน, Workflow &amp; ค้นหาภาพหลักฐาน)
+              </h3>
+              <span class="font-mono text-xs text-zinc-400">Enterprise Web</span>
+            </div>
+            <p class="text-sm sm:text-[15px] text-zinc-600 leading-relaxed">
+              พัฒนาระบบเว็บสำหรับฝ่ายปฏิบัติการและบัญชี เช่น ระบบจัดทำเอกสารการเงินระหว่างงวดที่นำไปใช้งานจริงระดับ Commercialized
+              และระบบสืบค้นภาพหลักฐานจุดชั่งน้ำหนักผ่านเว็บเพื่อลดเวลาตรวจสอบย้อนหลัง
+            </p>
+            <p class="font-mono text-xs text-zinc-400 pt-0.5">
+              PHP · MySQL · MSSQL · JavaScript · Internal Web Systems
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Awards -->
+      <section class="space-y-5">
+        <h2 class="text-xs font-mono uppercase tracking-wider text-zinc-400 border-b border-zinc-200 pb-2">
+          Innovation Awards
+        </h2>
+
+        <ul class="space-y-3.5 text-sm sm:text-[15px]">
+          <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+            <span class="font-mono text-xs text-zinc-400 shrink-0 w-12">2024</span>
+            <div>
+              <span class="font-semibold text-zinc-950">รางวัลที่ 2</span>
+              <span class="text-zinc-600"> — ระบบวิเคราะห์ภาพด้วย AI เพื่อตรวจวัดคุณลักษณะผลึกในกระบวนการผลิต</span>
+            </div>
+          </li>
+          <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+            <span class="font-mono text-xs text-zinc-400 shrink-0 w-12">2023</span>
+            <div>
+              <span class="font-semibold text-zinc-950">รางวัลชมเชย</span>
+              <span class="text-zinc-600"> (Automation / AI / Safety) — ระบบบันทึกและย้อนดูเหตุการณ์หน้างานอัตโนมัติ</span>
+            </div>
+          </li>
+          <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+            <span class="font-mono text-xs text-zinc-400 shrink-0 w-12">2018</span>
+            <div>
+              <span class="font-semibold text-zinc-950">รางวัลชมเชย</span>
+              <span class="text-zinc-600"> (Software · Commercialized) — ระบบสร้างเอกสารการเงินระหว่างงวดภายในองค์กร</span>
+            </div>
+          </li>
+          <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+            <span class="font-mono text-xs text-zinc-400 shrink-0 w-12">2018</span>
+            <div>
+              <span class="font-semibold text-zinc-950">รางวัลชมเชย</span>
+              <span class="text-zinc-600"> (Software · Prototype) — ระบบสืบค้นภาพหลักฐานการชั่งน้ำหนักผ่านเว็บ</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Stack -->
+      <section class="space-y-4">
+        <h2 class="text-xs font-mono uppercase tracking-wider text-zinc-400 border-b border-zinc-200 pb-2">
+          Tools &amp; Stack
+        </h2>
+
+        <dl class="space-y-3 text-sm">
+          <div class="grid sm:grid-cols-4 gap-1">
+            <dt class="font-medium text-zinc-900">Edge AI &amp; Desktop</dt>
+            <dd class="sm:col-span-3 text-zinc-600">
+              C++17, Qt6, OpenCV, ONNX Runtime, Machine Learning (GBDT / Random Forest / MLP), CMake, vcpkg, Inno Setup
+            </dd>
           </div>
-        </section>
-      </div>
-    </div>
+          <div class="grid sm:grid-cols-4 gap-1">
+            <dt class="font-medium text-zinc-900">Web &amp; Automation</dt>
+            <dd class="sm:col-span-3 text-zinc-600">
+              PHP 8, JavaScript, Tailwind CSS, Chart.js, REST API, Telegram Bot API, PWA, Technical SEO
+            </dd>
+          </div>
+          <div class="grid sm:grid-cols-4 gap-1">
+            <dt class="font-medium text-zinc-900">Hardware &amp; Data</dt>
+            <dd class="sm:col-span-3 text-zinc-600">
+              RTSP Multi-Camera, RS232, PLC Integration, Win32 API, MySQL, SQL Server (MSSQL), SQLite
+            </dd>
+          </div>
+        </dl>
+      </section>
 
-    <script>
-      // Animation on scroll for fade-in
-      function handleFadeIn() {
-        const fadeEls = document.querySelectorAll(".fade-in");
-        fadeEls.forEach((el) => {
-          const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight - 40) {
-            el.classList.add("visible");
-          }
-        });
-      }
-      window.addEventListener("scroll", handleFadeIn);
-      window.addEventListener("load", () => {
-        handleFadeIn();
+      <!-- Experience & Education -->
+      <section class="space-y-5">
+        <h2 class="text-xs font-mono uppercase tracking-wider text-zinc-400 border-b border-zinc-200 pb-2">
+          Experience &amp; Education
+        </h2>
 
-        // Animate progress bars after load
-        document.querySelectorAll(".progress-fill").forEach((el) => {
-          const width = el.style.width;
-          el.style.width = "0%";
-          setTimeout(() => {
-            el.style.width = width;
-          }, 300);
-        });
-      });
-      // ฟังก์ชันเปิดเผยข้อมูลเมื่อคลิก
-      function revealData(element) {
-        if (!element.classList.contains("revealed")) {
-          const dataType = element.getAttribute("data-type");
-          let originalValue = element.getAttribute("data-value");
-          if(dataType == 'email'){
-              originalValue = originalValue.replace(/\$/g, '@')  // แทนที่ $ ด้วย @
-                                           .replace(/#/g, '.com'); // แทนที่ # ด้วย .com
-          }else{
-             originalValue = originalValue.replace(/\D/g, '');
-          }
-          element.textContent = originalValue;
-          element.classList.add("revealed");
+        <ul class="space-y-3.5 text-sm">
+          <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+            <span class="font-mono text-xs text-zinc-400 shrink-0 w-24">2014 – ปัจจุบัน</span>
+            <div>
+              <div class="font-semibold text-zinc-950">IT Systems &amp; Industrial Software Developer</div>
+              <div class="text-zinc-600">ดูแลระบบไอทีระดับโรงงาน พัฒนาระบบเว็บภายใน รวมถึงซอฟต์แวร์ Computer Vision, Edge AI และ IoT</div>
+            </div>
+          </li>
+          <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+            <span class="font-mono text-xs text-zinc-400 shrink-0 w-24">2009 – 2010</span>
+            <div>
+              <div class="font-medium text-zinc-900">เจ้าหน้าที่คอมพิวเตอร์ (สถาบันการศึกษา)</div>
+              <div class="text-zinc-600">ดูแลระบบคอมพิวเตอร์ จัดทำรายงาน และสนับสนุนงานสารสนเทศภายในกองแผนงาน</div>
+            </div>
+          </li>
+          <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+            <span class="font-mono text-xs text-zinc-400 shrink-0 w-24">2006 – 2008</span>
+            <div>
+              <div class="font-medium text-zinc-900">Programmer &amp; Analyst Programmer</div>
+              <div class="text-zinc-600">พัฒนาซอฟต์แวร์องค์กรและระบบฐานข้อมูล (SQL Server, Oracle, DB2, .NET, Java)</div>
+            </div>
+          </li>
+          <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5 pt-2 border-t border-zinc-100">
+            <span class="font-mono text-xs text-zinc-400 shrink-0 w-24">2002 – 2006</span>
+            <div class="text-zinc-700">
+              ปริญญาตรี สาขาวิชาระบบสารสนเทศเพื่อการจัดการ (MIS)
+            </div>
+          </li>
+        </ul>
+      </section>
 
-          // ซ่อนข้อมูลอีกครั้งหลังจาก 30 วินาที
-          setTimeout(() => {
-            element.textContent = element
-              .getAttribute("data-value")
-              .replace(/./g, "•");
-            element.classList.remove("revealed");
-          }, 30000);
-        }
-      }
-
-      // ป้องกันการคลิกขวา
-      document.addEventListener("contextmenu", function (e) {
-        e.preventDefault();
-        alert("การคลิกขวาถูกปิดใช้งานเพื่อความปลอดภัยของข้อมูล");
-        return false;
-      });
-
-      // ป้องกันการลากเลือกข้อความ
-      document.addEventListener("selectstart", function (e) {
-        if (!e.target.classList.contains("selectable")) {
-          e.preventDefault();
-        }
-      });
-    </script>
+      <!-- Footer -->
+      <footer class="pt-6 border-t border-zinc-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-zinc-400">
+        <span>บุญญดล หม้อฤชัย · Thailand</span>
+        <span>Updated 2026</span>
+      </footer>
+    </main>
   </body>
 </html>
